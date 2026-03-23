@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Application user with roles and permissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "role": { "type": "string", "enum": ["Admin", "Employee"] },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "employeeId": { "type": "string" },
+        "vatNumber": { "type": "string" },
+        "address": { "type": "string" }
+      },
+      "required": ["id", "username", "role"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Company department.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "headId": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Employee details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "departmentId": { "type": "string" },
+        "position": { "type": "string" },
+        "salary": { "type": "number" },
+        "joiningDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Active", "On Leave", "Terminated"] }
+      },
+      "required": ["id", "name", "email", "departmentId", "status"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer information.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "details": { "type": "string" },
+        "address": { "type": "string" },
+        "customerNumber": { "type": "string" },
+        "contactDetails": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "vatNumber": { "type": "string" }
+      },
+      "required": ["id", "name", "customerNumber", "status"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Sales transaction or quotation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customerId": { "type": "string" },
+        "type": { "type": "string", "enum": ["Invoice", "Quotation"] },
+        "date": { "type": "string", "format": "date-time" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Unpaid", "Pending"] },
+        "description": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "salesperson": { "type": "string" },
+        "vatEnabled": { "type": "boolean" },
+        "vatRate": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "vatAmount": { "type": "number" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quantity": { "type": "number" },
+              "item": { "type": "string" },
+              "category": { "type": "string" },
+              "description": { "type": "string" },
+              "unitPrice": { "type": "number" },
+              "total": { "type": "number" }
+            }
+          }
+        }
+      },
+      "required": ["id", "customerId", "type", "date", "amount", "status"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Item in inventory.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "type": { "type": "string", "enum": ["General", "POS"] },
+        "description": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "quantityInStock": { "type": "number" },
+        "soldItems": { "type": "number" }
+      },
+      "required": ["id", "name", "unitPrice", "quantityInStock"]
+    },
+    "Leave": {
+      "title": "Leave",
+      "description": "Employee leave request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "type": { "type": "string", "enum": ["Annual", "Sick", "Personal"] },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] }
+      },
+      "required": ["id", "employeeId", "type", "startDate", "endDate", "status"]
+    },
+    "Payroll": {
+      "title": "Payroll",
+      "description": "Employee payroll record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "period": { "type": "string" },
+        "grossSalary": { "type": "number" },
+        "netSalary": { "type": "number" },
+        "taxDeduction": { "type": "number" },
+        "allowances": { "type": "number" },
+        "status": { "type": "string", "enum": ["Paid", "Pending"] }
+      },
+      "required": ["id", "employeeId", "period", "grossSalary", "netSalary", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Employee performance review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" }
+      },
+      "required": ["id", "employeeId", "reviewerId", "date", "rating"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "Collection of users." },
+    "departments": { "schema": "Department", "description": "Collection of departments." },
+    "employees": { "schema": "Employee", "description": "Collection of employees." },
+    "customers": { "schema": "Customer", "description": "Collection of customers." },
+    "sales": { "schema": "Sale", "description": "Collection of sales and quotations." },
+    "inventory": { "schema": "InventoryItem", "description": "Collection of inventory items." },
+    "leaves": { "schema": "Leave", "description": "Collection of leave requests." },
+    "payrolls": { "schema": "Payroll", "description": "Collection of payroll records." },
+    "reviews": { "schema": "Review", "description": "Collection of performance reviews." }
+  }
+}
